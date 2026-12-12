@@ -1,13 +1,13 @@
 # See an agent's work with Hermes and NeMo Relay
 
-An agent's answer tells you what it claims; execution evidence shows what happened. This hands-on notebook follows a local coding agent through a real [dateutil midnight-rollover bug](https://github.com/dateutil/dateutil/issues/658), then uses NeMo Relay's ATOF events to connect the request, model and tool calls, a test-environment detour, the patch, and independent verification.
+An agent's answer tells you what it claims; execution evidence shows what happened so that agent can be optimized. This hands-on notebook follows a local coding agent through a real [dateutil midnight-rollover bug](https://github.com/dateutil/dateutil/issues/658), then uses NeMo Relay's ATOF events to connect the request, model and tool calls, the patch, and independent verification. Finally through the trace, you find out where the application has been inefficient.
 
 **Learn to:**
 
-- Run a coding task with Hermes and a local Ollama model.
+- Run a coding task with Hermes agents and a local Ollama model.
 - Pair ATOF scope start/end events and follow their parent relationships.
-- Inspect model requests, tool calls, results, and timing without confusing request duration with GPU utilization.
-- Separate the agent's claims from an independent behavioral verifier.
+- Inspect model requests, tool calls, results, and timing without confusing request duration with GPU/system utilization.
+- Most importantly, know how to understand where agent can be improved.
 
 The notebook includes outputs from one recorded run: 27 model calls, 32 tool calls, and 149 passing independent checks. Its broader test suite could not complete because optional test dependencies were missing. Agent behavior varies; a new run may produce a different result.
 
@@ -49,4 +49,4 @@ The agent operates on a fresh disposable source copy but can use local tools. Ru
 
 [`artifacts/dateutil.atof.jsonl`](artifacts/dateutil.atof.jsonl) is a sanitized copy of the recorded Relay export. It retains the recorded events, scope IDs, relationships, and timestamps; personal identifiers, credential fields, and reasoning fields were removed or redacted for sharing. The notebook's saved outputs are from the same run. The raw local trace is not included.
 
-The independent verifier in `trusted/oracle.py` covers 120 rollover cases, 24 ordinary-time controls, four invalid-time cases, and one bare-time control. The verifier runs outside the disposable task workspace.
+The independent verifier in `trusted/oracle.py` covers rollover cases, ordinary-time controls, invalid-time cases, and bare-time control. The verifier runs outside the disposable task workspace.
