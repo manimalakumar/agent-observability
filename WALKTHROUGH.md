@@ -8,7 +8,7 @@ Fix ISO parsing so `2007-04-05T24:00` becomes midnight on April 6, while ordinar
 
 ## The result
 
-Hermes + Qwen produced a patch that passed **149 independent behavioral checks**: 120 rollover cases, 24 ordinary-time controls, four invalid-time cases, and one bare-time control. The agent's focused parser tests reported **581 passed, 4 xfailed**. A broader suite remained incomplete because `hypothesis` and `freezegun` were missing.
+Hermes + Qwen produced a patch that passed 149 independent behavioral checks: 120 rollover cases, 24 ordinary-time controls, four invalid-time cases, and one bare-time control. The agent's focused parser tests reported 581 passed, 4 xfailed. A broader suite remained incomplete because `hypothesis` and `freezegun` were missing.
 
 <details>
 <summary>What the independent check establishes</summary>
@@ -54,4 +54,4 @@ A scope represents recorded activity such as a model request or tool call. Its s
 
 Provide a verified test environment before invocation, then measure whether the dependency detour decreases while correctness is preserved. **No optimization has been measured yet.**
 
-For the full sequence, timing view, and call details, open the [notebook](00_hermes_relay_demo.ipynb) in Jupyter. The [ATOF file](artifacts/dateutil.atof.jsonl) is a sanitized export; its event IDs, relationships, and timestamps are retained.
+For the full sequence, timing view, and call details, open the [notebook](00_hermes_relay_demo.ipynb) in Jupyter or in Google colab. The [ATOF file](artifacts/dateutil.atof.jsonl) is a sanitized export; its event IDs, relationships, and timestamps are retained.
