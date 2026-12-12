@@ -1,5 +1,7 @@
 # See an agent’s work with Hermes and NeMo Relay
 
+
+Explore the [compact walkthrough](WALKTHROUGH.md) for a GitHub-friendly view of the recorded result and execution evidence.
 An agent’s final answer does not explain how it got there. This hands-on notebook uses **Hermes Agent, a local Ollama model, and NeMo Relay** to fix a real [dateutil midnight-rollover bug](https://github.com/dateutil/dateutil/issues/658), verify the patch independently, and inspect the recorded model/tool execution.
 
 The trace reveals a test-environment detour and motivates a follow-up experiment. **This demo establishes visibility; no optimization has yet been measured.**
