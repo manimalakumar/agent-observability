@@ -11,25 +11,9 @@ The trace reveals a test-environment detour and motivates a follow-up experiment
 - Inspect prompts, context, model/tool calls, results, and timing.
 - Turn trace evidence into a testable workflow-improvement hypothesis.
 
-## The task and recorded result
-
-The affected parser treats `2007-04-05T24:00` as April 5 at midnight. It should return **April 6 at midnight**.
-
-The notebook includes outputs from one recorded attempt:
-
-| Evidence | Result |
-| --- | --- |
-| Model calls | 27 |
-| Tool calls | 32 |
-| Deterministic behavioral checks | 149 passed |
-| Agent’s focused parser tests | 581 passed, 4 xfailed |
-| Broader repository suite | Incomplete: optional test dependencies were missing |
-
-The independent checks cover rollover boundaries, timezone offsets, ordinary-time controls, invalid times, and bare-time behavior. They evaluate the patched code rather than relying on the agent’s claim of success.
-
-Results can vary; a new attempt may produce a different patch, execution path, or result.
-
 ## Follow the notebook
+
+Task: Fix [dateutil midnight-rollover bug](https://github.com/dateutil/dateutil/issues/658) so 2007-04-05T24:00 resolves to April 6 at midnight.
 
 1. Reproduce the bug in a disposable source snapshot.
 2. Give Hermes the coding task and invoke the local model.
