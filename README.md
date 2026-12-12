@@ -80,7 +80,7 @@ Each live attempt creates a unique, ignored `.runs/` directory. The agent works 
 
 [`artifacts/dateutil.atof.jsonl`](artifacts/dateutil.atof.jsonl) is a sanitized copy of the recorded Relay export. It preserves event relationships, scope IDs, and timestamps. Personal identifiers, credential fields, and reasoning fields were removed or redacted. The raw local trace is not included.
 
-**Reading the event count:** The export contains **22,413 events**, including **22,111 `llm.chunk` streaming updates**. These are fine-grained pieces of streamed responses—not separate actions or tokens. The run contains **27 model calls and 32 tool calls**. Other events include scope boundaries and telemetry.
+**Reading the event count:** The export contains 22,413 events, including 22,111 `llm.chunk` streaming updates. These are fine-grained pieces of streamed responses—not separate actions or tokens. The run contains 27 model calls and 32 tool calls. Other events include scope boundaries and telemetry.
 
 The independent verifier lives in [`trusted/oracle.py`](trusted/oracle.py), outside the disposable task workspace. It uses deterministic checks, not an LLM judge.
 
